@@ -1,0 +1,18 @@
+# runtime data
+db/
+*.db
+*.db-wal
+*.db-shm
+
+# maven
+target/
+
+# frontend build artifacts
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/dev.log
+
+# logs & os
+*.log
+.DS_Store

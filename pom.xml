@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TradeNotBook (Meridian Desk) — Java / Spring Boot edition.
+
+  Replaces the original Next.js + Prisma + SQLite stack:
+    Next.js API routes  ->  Spring Boot REST controllers
+    Prisma ORM          ->  Spring Data JPA (Hibernate)
+    SQLite (Prisma)     ->  SQLite (xerial JDBC + Hibernate community dialect)
+    Next.js middleware  ->  Servlet filters (security headers, request id, API guard)
+    z-ai-web-dev-sdk    ->  OpenAI-compatible chat completions HTTP client (glm models)
+    prisma/seed.ts      ->  WorkspaceSeeder (CommandLineRunner)
+
+  The React SPA is built as a static bundle (frontend/) and embedded in
+  src/main/resources/static, so a single runnable jar serves both the UI
+  and the API on one origin.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.5.16</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>com.tradenotbook</groupId>
+  <artifactId>meridian-desk</artifactId>
+  <version>1.0.0</version>
+  <name>TradeNotBook — Meridian Desk</name>
+  <description>Trading journal web application (Spring Boot + embedded SQLite + React SPA)</description>
+
+  <properties>
+    <java.version>21</java.version>
+    <sqlite-jdbc.version>3.50.3.0</sqlite-jdbc.version>
+    <hibernate-community-dialects.version>6.6.53.Final</hibernate-community-dialects.version>
+  </properties>
+
+  <dependencies>
+    <!-- REST layer -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <!-- JPA / Hibernate over SQLite -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.xerial</groupId>
+      <artifactId>sqlite-jdbc</artifactId>
+      <version>${sqlite-jdbc.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.hibernate.orm</groupId>
+      <artifactId>hibernate-community-dialects</artifactId>
+      <version>${hibernate-community-dialects.version}</version>
+    </dependency>
+    <!-- Bean validation (L2: validated input) -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-validation</artifactId>
+    </dependency>
+
+    <!-- test -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>tradenotbook</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <useModulePath>false</useModulePath>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
